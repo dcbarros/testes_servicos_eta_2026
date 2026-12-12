@@ -1,0 +1,85 @@
+plugins {
+    id 'java'
+}
+
+group = 'io.github.dcbarros'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencies {
+
+    // REST Assured
+    testImplementation "io.rest-assured:rest-assured:${restAssuredVersion}"
+
+    // JSON Schema Validator
+    testImplementation "io.rest-assured:json-schema-validator:${restAssuredVersion}"
+
+    // JUnit
+    testImplementation platform("org.junit:junit-bom:${junitVersion}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Jackson
+    testImplementation platform("com.fasterxml.jackson:jackson-bom:${jacksonVersion}")
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind'
+
+    // Java Faker
+    testImplementation "com.github.javafaker:javafaker:${javaFakerVersion}"
+}
+
+tasks.withType(Test).configureEach {
+
+    useJUnitPlatform()
+
+    ['env', 'api.baseUrl'].each { key ->
+
+        def value = System.getProperty(key)
+
+        if (value != null) {
+            systemProperty key, value
+        }
+    }
+
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        exceptionFormat 'full'
+    }
+
+    reports {
+        html.required = true
+        junitXml.required = true
+    }
+}
+
+test {
+    useJUnitPlatform {
+        excludeTags 'api'
+    }
+}
+
+tasks.register('apiTest', Test) {
+
+    group = 'verification'
+    description = 'Executes API integration tests'
+
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
+    useJUnitPlatform {
+        includeTags 'api'
+    }
+
+    outputs.upToDateWhen { false }
+    outputs.cacheIf { false }
+
+    shouldRunAfter test
+}

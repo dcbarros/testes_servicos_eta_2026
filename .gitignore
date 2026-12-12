@@ -1,0 +1,64 @@
+# Gradle
+.gradle/
+.kotlin/
+build/
+
+# Java
+*.class
+*.hprof
+hs_err_pid*.log
+replay_pid*.log
+out/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Outras IDEs
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.sts4-cache/
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+# Logs e relatórios de testes
+*.log
+/logs/
+/reports/
+/test-results/
+/allure-results/
+/allure-report/
+
+# Configurações locais e segredos
+.env
+.env.*
+!.env.example
+!.env.template
+*.local.properties
+/secrets/
+*.jks
+*.p12
+*.pfx
+*.key
+
+# Sistema operacional e arquivos temporários
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+
+# Gradle Wrapper - manter no versionamento
+!/gradle/wrapper/gradle-wrapper.jar
+!/gradle/wrapper/gradle-wrapper.properties
+!/gradlew
+!/gradlew.bat
